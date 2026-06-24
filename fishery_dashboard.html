@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!-- saved from url=(0054)file:///C:/Users/USER/Downloads/fishery_dashboard.html -->
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>어업 생산량 현황 대시보드</title>
+  <style>
+    :root{
+      --blue:#3E6AE1; --white:#fff; --ash:#F4F4F4; --dark:#171A20; --graphite:#393C41;
+      --pewter:#5C5E62; --silver:#8E8E8E; --line:#EEEEEE; --pale:#D0D1D2;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--dark);background:var(--white);font-size:14px;line-height:1.43}
+    header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);padding:14px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{font-weight:500;letter-spacing:.02em}.period{color:var(--pewter);font-weight:400}.nav{display:flex;gap:6px;flex-wrap:wrap}.nav a{color:var(--dark);text-decoration:none;padding:6px 14px;border-radius:4px;font-weight:500;transition:.33s}.nav a:hover{background:var(--ash)}
+    .hero{min-height:88vh;display:grid;place-items:center;text-align:center;padding:84px 24px 56px;background:linear-gradient(rgba(255,255,255,.72),rgba(255,255,255,.72)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900"><rect width="1400" height="900" fill="%23f4f4f4"/><path d="M0 660 C260 540 430 690 700 590 C960 492 1110 540 1400 410 L1400 900 L0 900Z" fill="%23e5e5e5"/><path d="M0 730 C300 650 490 790 740 700 C1000 610 1160 650 1400 560 L1400 900 L0 900Z" fill="%23d6d7d8"/></svg>') center/cover no-repeat}
+    h1{font-size:clamp(32px,5vw,56px);line-height:1.1;margin:0 0 10px;font-weight:500}.hero p{margin:0 0 28px;color:var(--graphite);font-size:16px}.cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}.btn{border:3px solid transparent;border-radius:4px;min-height:40px;width:200px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:500;transition:.33s}.primary{background:var(--blue);color:#fff}.primary:hover{filter:brightness(.94)}.secondary{background:#fff;color:var(--graphite)}
+    main{max-width:1180px;margin:0 auto;padding:56px 24px 96px}.section{margin:0 0 72px}.section h2{font-size:28px;font-weight:500;margin:0 0 20px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{background:var(--ash);border-radius:12px;padding:24px;min-height:130px}.card .label{color:var(--pewter);margin-bottom:8px}.card .value{font-size:30px;font-weight:500;line-height:1.15}.card .note{color:var(--silver);margin-top:8px}.filters{background:var(--ash);border-radius:12px;padding:22px;display:grid;grid-template-columns:1.1fr 1.3fr 1fr;gap:20px;align-items:start}.field label{display:block;font-weight:500;margin-bottom:8px}.row{display:flex;gap:8px;align-items:center}.field input[type=number], select{height:40px;border:0;background:#fff;border-radius:4px;padding:0 12px;color:var(--dark);width:100%}.field input[type=range]{width:100%}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:#fff;border-radius:4px;padding:8px 10px;display:flex;gap:6px;align-items:center;color:var(--graphite)}
+    .viz-grid{display:grid;grid-template-columns:1fr;gap:24px}.chart-card{background:#fff;border-radius:12px;padding:20px;border:1px solid var(--line)}.chart-title{display:flex;justify-content:space-between;gap:12px;color:var(--pewter);margin-bottom:12px}.chart-title b{color:var(--dark);font-weight:500}canvas{width:100%;height:320px;display:block}.table-wrap{overflow:auto;border-radius:12px;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;min-width:850px;background:#fff}th,td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:center}th{font-weight:500;color:var(--dark);background:#fff;position:sticky;top:0;cursor:pointer}tr.highlight{background:rgba(62,106,225,.08)}tfoot td{font-weight:500;background:var(--ash)}.small{color:var(--pewter);font-size:13px;margin-top:10px}@media (max-width:900px){header{padding:12px 18px;align-items:flex-start;flex-direction:column}.cards{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:1fr}canvas{height:280px}}@media (max-width:560px){.cards{grid-template-columns:1fr}.btn{width:100%}.hero{min-height:76vh}.nav{display:none}}
+  </style>
+</head>
+<body>
+  <header>
+    <div><span class="brand">FISHERY DASHBOARD</span> <span class="period">2001~2013년</span></div>
+    <nav class="nav"><a href="file:///C:/Users/USER/Downloads/fishery_dashboard.html#summary">요약</a><a href="file:///C:/Users/USER/Downloads/fishery_dashboard.html#table">표</a><a href="file:///C:/Users/USER/Downloads/fishery_dashboard.html#visual">시각화</a><a href="file:///C:/Users/USER/Downloads/fishery_dashboard.html#filters">필터</a></nav>
+  </header>
+  <section class="hero">
+    <div>
+      <h1>어업 생산량 현황 대시보드</h1>
+      <p>해양수산부 품종별 어업 생산량 CSV 데이터를 통합한 정책 보고용 정적 웹페이지</p>
+      <div class="cta"><a class="btn primary" href="file:///C:/Users/USER/Downloads/fishery_dashboard.html#visual">시각화 보기</a><a class="btn secondary" href="file:///C:/Users/USER/Downloads/fishery_dashboard.html#table">데이터 표 보기</a></div>
+    </div>
+  </section>
+  <main>
+    <section class="section" id="summary"><h2>요약 카드</h2><div class="cards" id="cards"><div class="card"><div class="label">총 생산량</div><div class="value">38,396 천M/T</div><div class="note">13개 연도 기준</div></div><div class="card"><div class="label">최고 생산 연도</div><div class="value">2008년</div><div class="note">3,361 천M/T</div></div><div class="card"><div class="label">어류 합계</div><div class="value">16,849 천M/T</div><div class="note">해조류보다 높음</div></div><div class="card"><div class="label">해조류 합계</div><div class="value">10,023 천M/T</div><div class="note">2013년 1,140 천M/T</div></div></div></section>
+    <section class="section" id="filters"><h2>검색·필터</h2><div class="filters">
+      <div class="field"><label>연도 범위</label><div class="row"><input id="startYear" type="number" min="2001" max="2013"><span>~</span><input id="endYear" type="number" min="2001" max="2013"></div></div>
+      <div class="field"><label>품종 선택</label><div class="chips" id="speciesChips"><label class="chip"><input type="checkbox" data-sp="어류" checked=""> 어류</label><label class="chip"><input type="checkbox" data-sp="패류" checked=""> 패류</label><label class="chip"><input type="checkbox" data-sp="갑각류" checked=""> 갑각류</label><label class="chip"><input type="checkbox" data-sp="연체동물" checked=""> 연체동물</label><label class="chip"><input type="checkbox" data-sp="기타수산동물" checked=""> 기타수산동물</label><label class="chip"><input type="checkbox" data-sp="해조류" checked=""> 해조류</label></div></div>
+      <div class="field"><label>총 생산량 최소값: <span id="minTotalLabel">0</span> 천M/T</label><input id="minTotal" type="range" min="0" max="3361" step="1" value="0"><button class="btn secondary" style="width:100%;margin-top:10px" id="resetBtn">필터 초기화</button></div>
+    </div></section>
+    <section class="section" id="table"><h2>데이터 표</h2><div class="table-wrap"><table id="dataTable"><thead><tr><th id="sortYear">연도</th><th>계(천M/T)</th><th>어류</th><th>패류</th><th>갑각류</th><th>연체동물</th><th>기타수산동물</th><th>해조류</th></tr></thead><tbody><tr class=""><td>2001</td><td>2,665</td><td>1,467</td><td>283</td><td>74</td><td>413</td><td>39</td><td>388</td></tr><tr class=""><td>2002</td><td>2,476</td><td>1,202</td><td>272</td><td>72</td><td>394</td><td>27</td><td>508</td></tr><tr class=""><td>2003</td><td>2,487</td><td>1,144</td><td>403</td><td>89</td><td>379</td><td>15</td><td>457</td></tr><tr class=""><td>2004</td><td>2,519</td><td>1,157</td><td>410</td><td>85</td><td>306</td><td>15</td><td>546</td></tr><tr class=""><td>2005</td><td>2,714</td><td>1,265</td><td>409</td><td>92</td><td>295</td><td>16</td><td>636</td></tr><tr class=""><td>2006</td><td>3,032</td><td>1,261</td><td>474</td><td>110</td><td>392</td><td>17</td><td>778</td></tr><tr class=""><td>2007</td><td>3,275</td><td>1,330</td><td>555</td><td>124</td><td>432</td><td>23</td><td>811</td></tr><tr class="highlight"><td>2008</td><td>3,361</td><td>1,448</td><td>428</td><td>126</td><td>402</td><td>23</td><td>935</td></tr><tr class=""><td>2009</td><td>3,182</td><td>1,425</td><td>420</td><td>132</td><td>312</td><td>24</td><td>870</td></tr><tr class=""><td>2010</td><td>3,111</td><td>1,331</td><td>440</td><td>147</td><td>256</td><td>22</td><td>915</td></tr><tr class=""><td>2011</td><td>3,256</td><td>1,356</td><td>467</td><td>130</td><td>269</td><td>28</td><td>1,007</td></tr><tr class=""><td>2012</td><td>3,183</td><td>1,268</td><td>433</td><td>135</td><td>293</td><td>23</td><td>1,032</td></tr><tr class=""><td>2013</td><td>3,135</td><td>1,195</td><td>346</td><td>149</td><td>282</td><td>23</td><td>1,140</td></tr></tbody><tfoot><tr><td>합계</td><td>38,396</td><td>16,849</td><td>5,340</td><td>1,465</td><td>4,425</td><td>295</td><td>10,023</td></tr></tfoot></table></div><p class="small">연도 머리글을 클릭하면 오름차순/내림차순 정렬됩니다. 2008년은 최고 생산 연도로 강조했습니다.</p></section>
+    <section class="section" id="visual"><h2>시각화</h2><div class="viz-grid">
+      <div class="chart-card"><div class="chart-title"><b>연도별 총 생산량 추이</b><span>계, 천M/T</span></div><canvas id="lineChart" width="1090" height="320"></canvas></div>
+      <div class="chart-card"><div class="chart-title"><b>품종별 생산량 합계</b><span>선택 품종 기준</span></div><canvas id="barChart" width="1090" height="320"></canvas></div>
+      <div class="chart-card"><div class="chart-title"><b>어류 vs 해조류 비교</b><span>천M/T</span></div><canvas id="compareChart" width="1090" height="320"></canvas></div>
+    </div></section>
+  </main>
+<script>
+const rawData = [{"연도":2001,"계":2665,"어류":1467,"패류":283,"갑각류":74,"연체동물":413,"기타수산동물":39,"해조류":388},{"연도":2002,"계":2476,"어류":1202,"패류":272,"갑각류":72,"연체동물":394,"기타수산동물":27,"해조류":508},{"연도":2003,"계":2487,"어류":1144,"패류":403,"갑각류":89,"연체동물":379,"기타수산동물":15,"해조류":457},{"연도":2004,"계":2519,"어류":1157,"패류":410,"갑각류":85,"연체동물":306,"기타수산동물":15,"해조류":546},{"연도":2005,"계":2714,"어류":1265,"패류":409,"갑각류":92,"연체동물":295,"기타수산동물":16,"해조류":636},{"연도":2006,"계":3032,"어류":1261,"패류":474,"갑각류":110,"연체동물":392,"기타수산동물":17,"해조류":778},{"연도":2007,"계":3275,"어류":1330,"패류":555,"갑각류":124,"연체동물":432,"기타수산동물":23,"해조류":811},{"연도":2008,"계":3361,"어류":1448,"패류":428,"갑각류":126,"연체동물":402,"기타수산동물":23,"해조류":935},{"연도":2009,"계":3182,"어류":1425,"패류":420,"갑각류":132,"연체동물":312,"기타수산동물":24,"해조류":870},{"연도":2010,"계":3111,"어류":1331,"패류":440,"갑각류":147,"연체동물":256,"기타수산동물":22,"해조류":915},{"연도":2011,"계":3256,"어류":1356,"패류":467,"갑각류":130,"연체동물":269,"기타수산동물":28,"해조류":1007},{"연도":2012,"계":3183,"어류":1268,"패류":433,"갑각류":135,"연체동물":293,"기타수산동물":23,"해조류":1032},{"연도":2013,"계":3135,"어류":1195,"패류":346,"갑각류":149,"연체동물":282,"기타수산동물":23,"해조류":1140}];
+const species = ["어류","패류","갑각류","연체동물","기타수산동물","해조류"];
+let sortAsc = true;
+const state = {start:2001,end:2013,minTotal:0,selected:new Set(species)};
+const fmt = n => Number(n).toLocaleString('ko-KR');
+function filtered(){return rawData.filter(d=>d.연도>=state.start&&d.연도<=state.end&&d.계>=state.minTotal).sort((a,b)=>sortAsc?a.연도-b.연도:b.연도-a.연도)}
+function sum(rows,key){return rows.reduce((a,d)=>a+d[key],0)}
+function drawCards(){const rows=filtered(); const max=rows.reduce((m,d)=>d.계>m.계?d:m,rows[0]||rawData[0]); const fish=sum(rows,'어류'), sea=sum(rows,'해조류');
+  document.getElementById('cards').innerHTML=[
+    ['총 생산량', fmt(sum(rows,'계'))+' 천M/T', `${rows.length}개 연도 기준`],
+    ['최고 생산 연도', `${max.연도}년`, `${fmt(max.계)} 천M/T`],
+    ['어류 합계', fmt(fish)+' 천M/T', fish>sea?'해조류보다 높음':'해조류보다 낮음'],
+    ['해조류 합계', fmt(sea)+' 천M/T', '2013년 1,140 천M/T']
+  ].map(c=>`<div class="card"><div class="label">${c[0]}</div><div class="value">${c[1]}</div><div class="note">${c[2]}</div></div>`).join('')}
+function drawTable(){const rows=filtered(); const cols=['연도','계',...species]; const totals={연도:'합계'}; cols.slice(1).forEach(k=>totals[k]=sum(rows,k));
+  document.getElementById('dataTable').innerHTML=`<thead><tr>${cols.map(c=>`<th ${c==='연도'?'id="sortYear"':''}>${c}${c==='계'?'(천M/T)':''}</th>`).join('')}</tr></thead><tbody>${rows.map(d=>`<tr class="${d.연도===2008?'highlight':''}">${cols.map(c=>`<td>${c==='연도'?d[c]:fmt(d[c])}</td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr>${cols.map(c=>`<td>${c==='연도'?totals[c]:fmt(totals[c])}</td>`).join('')}</tr></tfoot>`;
+  document.getElementById('sortYear').onclick=()=>{sortAsc=!sortAsc; update();};
+}
+function setupFilters(){document.getElementById('startYear').value=state.start;document.getElementById('endYear').value=state.end;document.getElementById('minTotalLabel').textContent=fmt(state.minTotal);
+  document.getElementById('speciesChips').innerHTML=species.map(s=>`<label class="chip"><input type="checkbox" data-sp="${s}" checked> ${s}</label>`).join('');
+  document.getElementById('startYear').onchange=e=>{state.start=Math.max(2001,Math.min(+e.target.value,state.end));e.target.value=state.start;update();};
+  document.getElementById('endYear').onchange=e=>{state.end=Math.min(2013,Math.max(+e.target.value,state.start));e.target.value=state.end;update();};
+  document.getElementById('minTotal').oninput=e=>{state.minTotal=+e.target.value;document.getElementById('minTotalLabel').textContent=fmt(state.minTotal);update();};
+  document.querySelectorAll('[data-sp]').forEach(el=>el.onchange=e=>{e.target.checked?state.selected.add(e.target.dataset.sp):state.selected.delete(e.target.dataset.sp);update();});
+  document.getElementById('resetBtn').onclick=()=>{state.start=2001;state.end=2013;state.minTotal=0;state.selected=new Set(species);sortAsc=true;setupFilters();update();};
+}
+function getCtx(id){const c=document.getElementById(id), ratio=window.devicePixelRatio||1; c.width=c.clientWidth*ratio; c.height=c.clientHeight*ratio; const ctx=c.getContext('2d'); ctx.scale(ratio,ratio); ctx.clearRect(0,0,c.clientWidth,c.clientHeight); return [ctx,c.clientWidth,c.clientHeight];}
+function axes(ctx,w,h,min,max){ctx.strokeStyle='#EEEEEE';ctx.lineWidth=1;ctx.font='12px -apple-system,Arial';ctx.fillStyle='#5C5E62';for(let i=0;i<=4;i++){let y=30+(h-70)*i/4;ctx.beginPath();ctx.moveTo(48,y);ctx.lineTo(w-18,y);ctx.stroke();let v=Math.round(max-(max-min)*i/4);ctx.fillText(fmt(v),8,y+4)}}
+function lineChart(){const rows=filtered().sort((a,b)=>a.연도-b.연도), [ctx,w,h]=getCtx('lineChart'); if(!rows.length)return; const vals=rows.map(d=>d.계), min=Math.min(...vals)-80, max=Math.max(...vals)+80; axes(ctx,w,h,min,max); const x=i=>48+(w-70)*(rows.length===1?.5:i/(rows.length-1)); const y=v=>30+(h-70)*(1-(v-min)/(max-min)); ctx.strokeStyle='#3E6AE1';ctx.lineWidth=2.5;ctx.beginPath();rows.forEach((d,i)=>i?ctx.lineTo(x(i),y(d.계)):ctx.moveTo(x(i),y(d.계)));ctx.stroke(); rows.forEach((d,i)=>{ctx.fillStyle=d.연도===2008?'#3E6AE1':'#171A20';ctx.beginPath();ctx.arc(x(i),y(d.계),d.연도===2008?5:3,0,Math.PI*2);ctx.fill(); if(i%2===0||rows.length<8){ctx.fillStyle='#5C5E62';ctx.fillText(d.연도,x(i)-13,h-15)}})}
+function barChart(){const rows=filtered(), keys=species.filter(s=>state.selected.has(s)), [ctx,w,h]=getCtx('barChart'); if(!keys.length)return; const vals=keys.map(k=>sum(rows,k)), max=Math.max(...vals)*1.12; axes(ctx,w,h,0,max); const bw=(w-80)/keys.length*.62; keys.forEach((k,i)=>{let x=56+i*(w-80)/keys.length, bh=(h-70)*vals[i]/max;ctx.fillStyle='#3E6AE1';ctx.fillRect(x, h-40-bh, bw, bh);ctx.fillStyle='#171A20';ctx.font='12px -apple-system,Arial';ctx.fillText(fmt(vals[i]),x,h-48-bh);ctx.fillStyle='#5C5E62';ctx.save();ctx.translate(x+bw/2,h-18);ctx.rotate(keys.length>4?-.35:0);ctx.fillText(k,-18,0);ctx.restore();})}
+function compareChart(){const rows=filtered().sort((a,b)=>a.연도-b.연도), [ctx,w,h]=getCtx('compareChart'); if(!rows.length)return; const max=Math.max(...rows.flatMap(d=>[d.어류,d.해조류]))*1.15; axes(ctx,w,h,0,max); const gap=(w-80)/rows.length, bw=gap*.28; rows.forEach((d,i)=>{let x=52+i*gap, f=(h-70)*d.어류/max, s=(h-70)*d.해조류/max;ctx.fillStyle='#171A20';ctx.fillRect(x,h-40-f,bw,f);ctx.fillStyle='#3E6AE1';ctx.fillRect(x+bw+3,h-40-s,bw,s); if(i%2===0){ctx.fillStyle='#5C5E62';ctx.fillText(d.연도,x-3,h-15)}}); ctx.fillStyle='#171A20';ctx.fillText('어류',w-105,22);ctx.fillStyle='#3E6AE1';ctx.fillText('해조류',w-60,22)}
+function update(){drawCards();drawTable();lineChart();barChart();compareChart()}
+window.addEventListener('resize',update); setupFilters(); update();
+</script>
+
+
+</body></html>
